@@ -3,7 +3,7 @@
 import "../style/Home.css";
 import Link from "next/link";
 import { Poppins, Sacramento, Tajawal } from "next/font/google";
-import { FaFacebookF, FaInstagram, FaListUl, FaTiktok, FaWhatsapp } from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaListUl, FaTiktok, FaWhatsapp, FaBriefcase} from "react-icons/fa6";
 import { useLanguage } from "../lib/LanguageContext";
 
 const titleFont = Poppins({
@@ -45,8 +45,10 @@ const socialLinks = [
         href: "https://www.tiktok.com/@pardocafe.ps?_r=1&_t=ZS-9B65mhceMYq",
         icon: FaTiktok,
     },
-];
+    
 
+];
+const joinTeamUrl = "https://forms.gle/aVezgjQmEKha4H4u9";
 export default function Landing() {
    const { setLang } = useLanguage();
 
@@ -112,6 +114,21 @@ export default function Landing() {
                         </a>
                     ))}
                 </div>
+
+                <div className="landing-menu-buttons">
+                            <a
+                    href={joinTeamUrl}
+                    className="landing-menu-button landing-menu-button-arabic"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                   
+                >
+                    <FaBriefcase aria-hidden="true" />
+                    <span>إنضم لفريق باردو</span>
+                </a>
+                    
+                </div>
+
             </section>
         </main>
     );
