@@ -205,3 +205,7 @@ for all to authenticated using (public.is_admin()) with check (public.is_admin()
 
 create policy "admin manage extra group options" on public.extra_group_options
 for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+...................
+Job-aplication
+

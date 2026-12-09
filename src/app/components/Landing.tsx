@@ -117,7 +117,7 @@ export default function Landing() {
 
                 <div className="landing-menu-buttons">
                             <a
-                    href={joinTeamUrl}
+                    href="/join"
                     className="landing-menu-button landing-menu-button-arabic"
                     target="_blank"
                     rel="noopener noreferrer"

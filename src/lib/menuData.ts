@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { supabase } from "./supabase";
 import type { Category, Item } from "@/type/menu";
+import type { JobPosition } from "@/type/job";
 
 const categoryColumns = "id, slug, name_ar, name_en, image_url, sort_order";
 
@@ -58,4 +59,19 @@ export async function getItemById(id: string): Promise<Item | null> {
     }
 
         return (data as unknown as Item | null) ?? null;
+}
+
+export async function getJobPositions(): Promise<JobPosition[]> {
+    "use cache";
+    cacheTag("jobs");
+    cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
+
+    const { data, error } = await supabase
+        .from("job_positions")
+        .select("id, code, name_ar, name_en, sort_order")
+        .eq("is_active", true)
+        .order("sort_order");
+
+    if (error) throw error;
+    return (data as JobPosition[]) ?? [];
 }
