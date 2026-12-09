@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pardo Cafe",
+  title: "Pardo Cafe & Restaurant",
   description: "A taste to remember, a place to belong",
 };
 
